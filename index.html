@@ -1,0 +1,243 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rocket League — Progression</title>
+<style>
+:root{--bg:#090b10;--panel:#141923;--panel2:#1b2330;--blue:#398bff;--text:#f1f4fa;--muted:#929caf;--green:#43c98b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{padding:25px 20px;background:#101620;border-bottom:1px solid #293345}
+header h1{margin:0;font-size:23px}
+header p{color:var(--muted);margin:7px 0 0}
+nav{display:flex;gap:7px;padding:12px;overflow-x:auto;background:#101620;position:sticky;top:0;z-index:5}
+nav button{background:transparent;color:var(--muted);border:0;padding:12px;border-radius:9px;white-space:nowrap;cursor:pointer}
+nav button.active{background:#203958;color:white}
+main{max-width:950px;margin:auto;padding:20px}
+section{display:none}
+section.active{display:block}
+h2{font-size:21px}
+h3{font-size:16px}
+.card{background:var(--panel);border:1px solid #273143;border-radius:14px;padding:17px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.stat{background:var(--panel2);padding:15px;border-radius:10px}
+.stat strong{display:block;font-size:23px;margin-top:8px}
+small,.muted{color:var(--muted)}
+button.primary{background:var(--blue);color:white;border:0;border-radius:9px;padding:11px 15px;cursor:pointer}
+button.secondary{background:var(--panel2);color:white;border:1px solid #344158;border-radius:9px;padding:10px;cursor:pointer}
+input,select,textarea{width:100%;padding:11px;background:#0d121b;color:white;border:1px solid #354155;border-radius:8px;margin:6px 0 13px}
+textarea{min-height:90px}
+label{font-size:13px;color:#c5ccda}
+.exercise{border-left:3px solid var(--blue);padding:9px 13px;margin:12px 0;background:#111925;border-radius:5px}
+.exercise p{color:var(--muted);line-height:1.5}
+.tag{color:#70aaff;font-size:12px}
+ul{padding-left:20px;line-height:1.8}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+<h1>ROCKET LEAGUE <span style="color:#398bff">/ PROGRESSION</span></h1>
+<p>Ton entraînement. Tes progrès. Ton objectif.</p>
+</header>
+<nav>
+<button class="active" data-tab="home">Accueil</button>
+<button data-tab="training">Entraînement</button>
+<button data-tab="report">Bilan</button>
+<button data-tab="progress">Progression</button>
+<button data-tab="settings">Paramètres</button>
+</nav>
+<main>
+
+<section id="home" class="active">
+<h2>Tableau de bord</h2>
+<div class="grid">
+<div class="stat"><small>Classement actuel</small><strong id="rankHome">Argent III D4</strong></div>
+<div class="stat"><small>Séances réalisées</small><strong id="sessions">0</strong></div>
+<div class="stat"><small>Objectif hebdomadaire</small><strong>5 jours</strong></div>
+</div>
+<div class="card">
+<h3>Ton objectif</h3>
+<p>Progresser régulièrement et atteindre le meilleur niveau possible, étape par étape.</p>
+<h3>Priorité actuelle</h3>
+<p id="priority">Patience, placement et défense : évite de te jeter systématiquement sur le ballon.</p>
+</div>
+<div class="card">
+<h3>Programme de la semaine</h3>
+<ul>
+<li>Lundi : tirs et précision</li>
+<li>Mardi : défense et arrêts</li>
+<li>Mercredi : contrôle et dribbles</li>
+<li>Jeudi : aerials et touches aériennes</li>
+<li>Vendredi : rotations et matchs complets</li>
+<li>Samedi / dimanche : repos</li>
+</ul>
+</div>
+</section>
+
+<section id="training">
+<h2>Entraînement du jour</h2>
+<div class="card">
+<label>Choisir une séance</label>
+<select id="day" onchange="showSession()">
+<option value="0">Jour 1 — Tirs</option>
+<option value="1">Jour 2 — Défense</option>
+<option value="2">Jour 3 — Contrôle</option>
+<option value="3">Jour 4 — Aériens</option>
+<option value="4">Jour 5 — Rotations</option>
+</select>
+<div id="sessionContent"></div>
+</div>
+<div class="card">
+<h3>Partie classée</h3>
+<p>Joue 2 à 3 matchs classés. Concentre-toi sur l'objectif de la séance, pas uniquement sur la victoire.</p>
+<ul>
+<li>Ne te jette pas sur chaque ballon.</li>
+<li>Garde un joueur derrière lorsque ton coéquipier attaque.</li>
+<li>Privilégie les touches utiles plutôt que les touches puissantes sans direction.</li>
+<li>Arrête après plusieurs matchs si tu perds ta concentration.</li>
+</ul>
+</div>
+</section>
+
+<section id="report">
+<h2>Bilan de séance</h2>
+<div class="card">
+<label>Classement actuel</label>
+<input id="rank" placeholder="Ex : Argent III Division 4">
+<div class="grid">
+<div><label>Victoires classées</label><input id="wins" type="number" min="0" value="0"></div>
+<div><label>Défaites classées</label><input id="losses" type="number" min="0" value="0"></div>
+<div><label>Victoires non classées</label><input id="uwins" type="number" min="0" value="0"></div>
+<div><label>Défaites non classées</label><input id="ulosses" type="number" min="0" value="0"></div>
+</div>
+<h3>Évalue tes compétences</h3>
+<p class="muted">1 = Très mauvais · 5 = Très bon</p>
+<div id="skillsForm"></div>
+<label>As-tu tendance à te précipiter ?</label>
+<select id="rush"><option>Souvent</option><option>Parfois</option><option>Rarement</option></select>
+<label>Ton ressenti général</label>
+<select id="feeling"><option>Très mauvais</option><option>Mauvais</option><option>Moyen</option><option>Bon</option><option>Très bon</option></select>
+<label>Notes : erreurs, situations difficiles, sensations...</label>
+<textarea id="notes" placeholder="Raconte ce qui s'est passé pendant tes matchs..."></textarea>
+<button class="primary" onclick="saveReport()">Enregistrer mon bilan</button>
+</div>
+<div class="card">
+<h3>Historique</h3>
+<div id="history">Aucun bilan pour le moment.</div>
+</div>
+</section>
+
+<section id="progress">
+<h2>Ta progression</h2>
+<div class="card">
+<h3>Compétences</h3>
+<div id="skillHistory">Tes évaluations apparaîtront ici après tes bilans.</div>
+</div>
+<div class="card">
+<h3>Bibliothèque des mécaniques</h3>
+<div class="exercise"><b>Half Flip</b><p>Permet de se retourner rapidement pour récupérer une position défensive. Entraîne-toi à sauter, faire une rotation arrière puis annuler cette rotation avec la direction opposée.</p><span class="tag">Priorité : intermédiaire</span></div>
+<div class="exercise"><b>Fast Aerial</b><p>Permet de monter rapidement vers le ballon. Oriente ton véhicule vers le haut, saute, maintiens le saut et utilise le deuxième saut avec une légère inclinaison vers le haut.</p><span class="tag">Priorité : importante</span></div>
+<div class="exercise"><b>Wave Dash</b><p>Permet de récupérer rapidement de la vitesse à l'atterrissage. Incline le véhicule et déclenche un dash juste avant de toucher le sol.</p><span class="tag">Priorité : intermédiaire</span></div>
+<div class="exercise"><b>Dribble</b><p>Apprends à garder le ballon sur le toit de ta voiture en contrôlant doucement ta vitesse et ta direction.</p><span class="tag">Priorité : importante</span></div>
+<div class="exercise"><b>Fast Kickoff</b><p>Un engagement rapide et maîtrisé. Travaille d'abord ton départ en ligne droite, puis ton approche et le contact avec le ballon.</p><span class="tag">Priorité : importante</span></div>
+</div>
+<div class="card">
+<h3>Erreurs à surveiller</h3>
+<p>Après chaque bilan, note les erreurs qui reviennent : double engagement, mauvais placement, manque de boost ou précipitation.</p>
+</div>
+</section>
+
+<section id="settings">
+<h2>Paramètres recommandés</h2>
+<div class="card">
+<h3>Caméra</h3>
+<p class="muted">Base de départ inspirée des réglages observés chez des joueurs professionnels. À adapter à tes sensations.</p>
+<div class="grid">
+<div><label>FOV</label><input id="fov" type="number" value="110"></div>
+<div><label>Distance</label><input id="distance" type="number" value="270"></div>
+<div><label>Hauteur</label><input id="height" type="number" value="100"></div>
+<div><label>Angle</label><input id="angle" type="number" value="-3"></div>
+<div><label>Rigidité</label><input id="stiffness" type="number" step=".05" value=".35"></div>
+<div><label>Vitesse de rotation</label><input id="swivel" type="number" step=".1" value="4"></div>
+<div><label>Vitesse de transition</label><input id="transition" type="number" step=".1" value="1.4"></div>
+</div>
+</div>
+<div class="card">
+<h3>Manette PS5</h3>
+<p>Proposition de base, à ajuster sans créer de conflit entre les commandes.</p>
+<div class="grid">
+<div><label>Sensibilité direction</label><input id="steer" type="number" step=".05" value="1.5"></div>
+<div><label>Sensibilité aérienne</label><input id="aerial" type="number" step=".05" value="1.5"></div>
+<div><label>Deadzone manette</label><input id="deadzone" type="number" step=".01" value=".07"></div>
+<div><label>Deadzone esquive</label><input id="dodge" type="number" step=".05" value=".8"></div>
+</div>
+<p class="muted">Exemple de commandes : saut = Croix, boost = Rond, caméra ballon = Triangle, accélération = R2, frein = L2. Les touches de tonneau aérien et de dérapage seront adaptées à tes commandes actuelles.</p>
+<button class="primary" onclick="saveSettings()">Enregistrer mes paramètres</button>
+</div>
+<div class="card">
+<h3>Profil</h3>
+<label>Nom du joueur</label>
+<input id="player" placeholder="Mon profil">
+<button class="secondary" onclick="exportData()">Exporter mes données</button>
+<label>Importer une sauvegarde JSON</label>
+<input type="file" id="importFile" accept=".json" onchange="importData(event)">
+</div>
+</section>
+</main>
+
+<script>
+const skillNames=["Tirs","Défense et arrêts","Aériens","Dribbles et contrôle","Placement et rotations","Gestion du boost"];
+const sessions=[
+["Tirs et précision","Échauffe-toi 8 minutes en jeu libre : frappe le ballon vers les cages depuis plusieurs angles.","Travaille 15 minutes tes tirs. Vise les coins plutôt que de frapper au hasard. Fais 2 à 3 matchs classés."],
+["Défense et arrêts","Passe 8 minutes à te déplacer en jeu libre et à revenir dans tes cages.","Travaille 15 minutes les arrêts et les dégagements. Oriente tes touches vers les côtés, puis joue 2 à 3 matchs."],
+["Contrôle et dribbles","Pendant 8 minutes, garde le ballon près de ta voiture en jeu libre.","Travaille 15 minutes les petits contrôles et les dribbles au sol. Ne cherche pas encore les flicks avancés."],
+["Aériens","Pendant 8 minutes, entraîne-toi à toucher le ballon en sautant dans le jeu libre.","Travaille 15 minutes les décollages et les touches aériennes simples. Ne force pas les doubles sauts si tu perds le contrôle."],
+["Rotations et matchs","Pendant 8 minutes, travaille tes récupérations et tes demi-tours.","Pendant les matchs, observe ton coéquipier et garde une position de soutien. Évite les doubles engagements."]
+];
+let reports=JSON.parse(localStorage.getItem("rlReports")||"[]");
+let settings=JSON.parse(localStorage.getItem("rlSettings")||"{}");
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{
+document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
+document.querySelectorAll("main section").forEach(x=>x.classList.remove("active"));
+b.classList.add("active");document.getElementById(b.dataset.tab).classList.add("active");
+}));
+function showSession(){
+let s=sessions[+document.getElementById("day").value];
+document.getElementById("sessionContent").innerHTML=`<h3>${s[0]}</h3><div class="exercise"><span class="tag">ÉCHAUFFEMENT · 8 MIN</span><p>${s[1]}</p></div><div class="exercise"><span class="tag">TRAVAIL TECHNIQUE · 15 MIN</span><p>${s[2]}</p></div><p class="muted">Durée indicative : 40 à 55 minutes.</p>`;
+}
+function setupSkills(){
+document.getElementById("skillsForm").innerHTML=skillNames.map((s,i)=>`<label>${s}</label><select id="skill${i}"><option value="1">1 — Très mauvais</option><option value="2">2 — Mauvais</option><option value="3" selected>3 — Moyen</option><option value="4">4 — Bon</option><option value="5">5 — Très bon</option></select>`).join("");
+}
+function saveReport(){
+let r={date:new Date().toLocaleDateString("fr-FR"),rank:document.getElementById("rank").value||"Non renseigné",wins:+wins.value,losses:+losses.value,uwins:+uwins.value,ulosses:+ulosses.value,rush:rush.value,feeling:feeling.value,notes:notes.value,skills:skillNames.map((s,i)=>+document.getElementById("skill"+i).value)};
+reports.unshift(r);localStorage.setItem("rlReports",JSON.stringify(reports));render();alert("Bilan enregistré !");
+}
+function render(){
+sessionsCount.textContent=reports.length;
+document.getElementById("sessions").textContent=reports.length;
+if(reports[0]){document.getElementById("rankHome").textContent=reports[0].rank;document.getElementById("rank").value=reports[0].rank;}
+document.getElementById("history").innerHTML=reports.length?reports.map(r=>`<div class="exercise"><b>${r.date} — ${r.rank}</b><p>${r.wins} victoires / ${r.losses} défaites classées</p><p>Précipitation : ${r.rush} · Ressenti : ${r.feeling}</p><p>${escapeHTML(r.notes)}</p></div>`).join(""):"Aucun bilan pour le moment.";
+document.getElementById("skillHistory").innerHTML=reports[0]?skillNames.map((s,i)=>`<p>${s} : ${"★".repeat(reports[0].skills[i])}${"☆".repeat(5-reports[0].skills[i])}</p>`).join(""):"Tes évaluations apparaîtront ici.";
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function saveSettings(){
+let obj={};["fov","distance","height","angle","stiffness","swivel","transition","steer","aerial","deadzone","dodge","player"].forEach(k=>obj[k]=document.getElementById(k).value);
+localStorage.setItem("rlSettings",JSON.stringify(obj));alert("Paramètres enregistrés !");
+}
+function exportData(){
+let blob=new Blob([JSON.stringify({reports,settings:JSON.parse(localStorage.getItem("rlSettings")||"{}")},null,2)],{type:"application/json"});
+let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="rocket-league-sauvegarde.json";a.click();URL.revokeObjectURL(a.href);
+}
+function importData(e){
+let f=e.target.files[0];if(!f)return;let reader=new FileReader();reader.onload=()=>{try{let d=JSON.parse(reader.result);reports=d.reports||[];localStorage.setItem("rlReports",JSON.stringify(reports));localStorage.setItem("rlSettings",JSON.stringify(d.settings||{}));render();alert("Sauvegarde importée !");}catch{alert("Fichier invalide.");}};reader.readAsText(f);
+}
+function loadSettings(){
+Object.entries(settings).forEach(([k,v])=>{if(document.getElementById(k))document.getElementById(k).value=v;});
+}
+setupSkills();showSession();loadSettings();render();
+</script>
+</body>
+</html>
